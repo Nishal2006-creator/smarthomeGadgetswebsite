@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bedroom � Nanotechs</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/nanotechs-theme.css">
+  <link rel="stylesheet" href="css/violet-glass.css">
+  <link rel="stylesheet" href="css/room-page.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="css/chatbot.css">
+</head>
+<body>
+  <div class="nt-orbs"><div class="nt-orb nt-orb-1"></div><div class="nt-orb nt-orb-2"></div></div>
+
+  <nav class="nt-nav">
+    <div class="nt-nav-inner">
+      <a href="index.html" class="nt-logo">
+        <div class="nt-logo-icon"><i class="fas fa-atom"></i></div>Nanotechs
+      </a>
+      <ul class="nt-nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li class="nt-dropdown">
+          <a href="#">Rooms <i class="fas fa-chevron-down" style="font-size:0.7rem;margin-left:4px"></i></a>
+          <div class="nt-dropdown-menu">
+            <a href="livingroom.html">Living Room</a><a href="bedroom.html">Bedroom</a>
+            <a href="kitchen.html">Kitchen</a><a href="bathroom.html">Bathroom</a>
+            <a href="garage.html">Garage</a><a href="hall.html">Hall</a>
+            <a href="entertainmentroom.html">Entertainment</a>
+            <a href="swimmingpool.html">Pool</a><a href="garden.html">Garden</a>
+          </div>
+        </li>
+        <li><a href="order_history.html">Orders</a></li>
+      </ul>
+      <div class="nt-nav-actions">
+        <button class="nt-theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
+        <a href="cart.html" class="nt-cart-btn"><i class="fas fa-shopping-bag"></i><span class="nt-cart-badge" id="cartBadge">0</span></a>
+        <a href="login.html" class="nt-btn-primary" style="padding:10px 22px;font-size:0.85rem">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="nt-room-wrap">
+    <div class="nt-container">
+      <!-- Hero -->
+      <header class="room-hero">
+        <div class="room-hero-icon" style="background:linear-gradient(135deg,#818CF8,#6366F1);box-shadow:0 0 40px rgba(59,130,246,0.3)"><i class="fas fa-bed"></i></div>
+        <h1 style="font-family:'Orbitron',sans-serif;font-size:clamp(2rem,5vw,3rem);font-weight:900;margin-bottom:10px">
+          BEDROOM
+        </h1>
+        <p style="color:var(--nt-text2);font-size:1rem;max-width:520px;margin:0 auto 20px">Smart devices to elevate every moment in your bedroom.</p>
+        <div style="width:80px;height:2px;background:linear-gradient(90deg,var(--nt-blue),var(--nt-cyan));margin:0 auto;border-radius:2px"></div>
+      </header>
+
+      <!-- Filters -->
+      <div class="filter-chips" id="room-filters">
+        <button class="chip active" data-filter="all">All Products</button>
+      </div>
+
+      <!-- Grid -->
+      <div id="room-items" class="nt-product-grid">
+        <div style="text-align:center;grid-column:1/-1;padding:60px;color:var(--nt-text2)">
+          <i class="fas fa-spinner fa-spin" style="font-size:2rem;color:var(--nt-cyan);margin-bottom:12px;display:block"></i>
+          Loading Smart Inventory�
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nt-toast" id="nt-toast"><span class="nt-toast-icon"><i class="fas fa-check-circle"></i></span><span id="nt-toast-msg"></span></div>
+
+  <script src="jss/user-manager.js"></script>
+  <script src="jss/room-pages.js"></script>
+  <script>
+    (function(){ const t=localStorage.getItem('nt-theme')||'dark'; document.documentElement.setAttribute('data-theme',t); })();
+    document.getElementById('themeToggle').addEventListener('click',()=>{
+      const h=document.documentElement; const n=h.getAttribute('data-theme')==='dark'?'light':'dark';
+      h.setAttribute('data-theme',n); localStorage.setItem('nt-theme',n);
+    });
+
+    function showToast(msg,ic='fa-check-circle'){
+      const t=document.getElementById('nt-toast'); document.getElementById('nt-toast-msg').textContent=msg;
+      t.querySelector('.nt-toast-icon i').className='fas '+ic;
+      t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2600);
+    }
+    function addRipple(btn){
+      btn.addEventListener('click',function(e){
+        const r=document.createElement('span');
+        const rc=this.getBoundingClientRect(); const sz=Math.max(rc.width,rc.height);
+        r.style.cssText='position:absolute;border-radius:50%;background:rgba(255,255,255,0.3);transform:scale(0);animation:rippleAnim 0.6s linear;width:'+sz+'px;height:'+sz+'px;left:'+(e.clientX-rc.left-sz/2)+'px;top:'+(e.clientY-rc.top-sz/2)+'px;pointer-events:none';
+        this.appendChild(r); setTimeout(()=>r.remove(),700);
+      });
+    }
+
+    window.addToCart = function(id, name, price, image){
+      const cart=JSON.parse(localStorage.getItem('cart')||'[]');
+      const ex=cart.find(i=>i.id===id);
+      if(ex){ ex.quantity=(ex.quantity||1)+1; }
+      else{ cart.push({id,name,price,image,quantity:1}); }
+      localStorage.setItem('cart',JSON.stringify(cart));
+      const badge=document.getElementById('cartBadge');
+      if(badge) badge.textContent=cart.reduce((s,i)=>s+(i.quantity||1),0);
+      showToast('Added '+name+' to cart');
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const cart=JSON.parse(localStorage.getItem('cart')||'[]');
+      const badge=document.getElementById('cartBadge');
+      if(badge) badge.textContent=cart.reduce((s,i)=>s+(i.quantity||1),0);
+
+      initRoomPage('bedroom', 'bedroom-page');
+
+      // Filter chip states
+      document.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.chip').forEach(b=>b.classList.remove('active'));
+          btn.classList.add('active');
+          // Ripple on chip
+          const e=new MouseEvent('click',{bubbles:false});
+        });
+        addRipple(btn);
+      });
+    });</script>
+    <script src="jss/chatbot.js"></script>
+</body>
+</html>
+

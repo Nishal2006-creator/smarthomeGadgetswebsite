@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart – Nanotechs</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;600;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/nanotechs-theme.css">
+    <link rel="stylesheet" href="css/violet-glass.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        .nt-cart-wrap {
+            padding-top: 72px;
+            min-height: 100vh;
+        }
+
+        .cart-grid {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 32px;
+            padding: 40px 0 60px;
+        }
+
+        @media(max-width:900px) {
+            .cart-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Cart Items Panel */
+        .cart-items-panel {
+            background: var(--nt-glass-mid);
+            backdrop-filter: var(--nt-blur);
+            border: 1px solid var(--nt-border);
+            border-radius: var(--nt-radius);
+            padding: 28px;
+            box-shadow: var(--nt-shadow-sm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cart-items-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--nt-cyan), transparent);
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--nt-border2);
+            transition: background 0.2s;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item:hover {
+            background: var(--nt-glass);
+            border-radius: var(--nt-radius-sm);
+        }
+
+        .item-img {
+            width: 88px;
+            height: 88px;
+            flex-shrink: 0;
+            border-radius: var(--nt-radius-xs);
+            border: 1px solid var(--nt-border);
+            overflow: hidden;
+            background: var(--nt-glass);
+        }
+
+        .item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--nt-text);
+            margin-bottom: 5px;
+        }
+
+        .item-price {
+            font-size: 1.15rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--nt-blue), var(--nt-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Qty controls */
+        .qty-ctrl {
+            display: flex;
+            align-items: center;
+            background: var(--nt-glass);
+            border: 1px solid var(--nt-border2);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+            width: fit-content;
+        }
+
+        .qty-btn {
+            background: none;
+            border: none;
+            color: var(--nt-text2);
+            width: 34px;
+            height: 34px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.2s ease;
+        }
+
+        .qty-btn:hover {
+            color: var(--nt-cyan);
+            background: rgba(34, 211, 238, 0.08);
+        }
+
+        .qty-val {
+            width: 36px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--nt-text);
+            font-size: 0.9rem;
+        }
+
+        /* Remove button */
+        .remove-btn {
+            background: none;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #EF4444;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .remove-btn:hover {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: #EF4444;
+            transform: scale(1.15) rotate(8deg);
+            box-shadow: 0 0 14px rgba(239, 68, 68, 0.3);
+        }
+
+        /* Order Summary Panel */
+        .summary-panel {
+            background: var(--nt-glass-mid);
+            backdrop-filter: var(--nt-blur);
+            border: 1px solid var(--nt-border);
+            border-radius: var(--nt-radius);
+            padding: 28px;
+            height: fit-content;
+            position: sticky;
+            top: 92px;
+            box-shadow: var(--nt-shadow-sm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--nt-blue), transparent);
+        }
+
+        .summary-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--nt-cyan);
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            color: var(--nt-text2);
+            font-size: 0.9rem;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid var(--nt-border2);
+            padding-top: 18px;
+            margin-top: 6px;
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--nt-text);
+        }
+
+        .summary-total span:last-child {
+            background: linear-gradient(135deg, var(--nt-blue), var(--nt-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Checkout form inputs */
+        .nt-checkout-label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--nt-text3);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .nt-checkout-section {
+            border-top: 1px solid var(--nt-border2);
+            margin-top: 20px;
+            padding-top: 20px;
+        }
+
+        .nt-checkout-section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            color: var(--nt-cyan);
+            margin-bottom: 14px;
+        }
+
+        /* Empty cart */
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-cart-icon {
+            font-size: 4rem;
+            color: var(--nt-text3);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .empty-cart p {
+            color: var(--nt-text2);
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        /* ── 3-Tab Payment Modal ── */
+        .pay-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .pay-modal.open {
+            display: flex;
+        }
+
+        .pay-modal-box {
+            background: rgba(15, 8, 40, 0.96);
+            border: 1px solid rgba(167, 139, 250, 0.25);
+            border-radius: 24px;
+            padding: 0;
+            max-width: 460px;
+            width: 100%;
+            box-shadow: 0 0 60px rgba(124, 58, 237, 0.3), 0 32px 80px rgba(0, 0, 0, 0.6);
+            position: relative;
+            overflow: hidden;
+            animation: modal-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes modal-pop {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .pay-modal-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.9), rgba(244, 114, 182, 0.6), transparent);
+        }
+
+        /* Modal header */
+        .pay-modal-header {
+            padding: 22px 26px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .pay-modal-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #E9D5FF;
+        }
+
+        .pay-modal-total {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #A78BFA, #F472B6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Payment tabs */
+        .pay-tabs {
+            display: flex;
+            gap: 0;
+            margin: 18px 26px 0;
+            background: rgba(167, 139, 250, 0.07);
+            border-radius: 12px;
+            padding: 4px;
+            border: 1px solid rgba(167, 139, 250, 0.15);
+        }
+
+        .pay-tab {
+            flex: 1;
+            padding: 9px 4px;
+            background: none;
+            border: none;
+            color: #A78BFA;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: all 0.25s;
+        }
+
+        .pay-tab.active {
+            background: linear-gradient(135deg, #7C3AED, #A78BFA);
+            color: white;
+            box-shadow: 0 4px 16px rgba(124, 58, 237, 0.4);
+        }
+
+        .pay-tab:hover:not(.active) {
+            color: #E9D5FF;
+            background: rgba(124, 58, 237, 0.12);
+        }
+
+        /* Tab panels */
+        .pay-panels {
+            padding: 20px 26px 26px;
+        }
+
+        .pay-panel {
+            display: none;
+        }
+
+        .pay-panel.active {
+            display: block;
+            animation: fadein 0.25s ease;
+        }
+
+        @keyframes fadein {
+            from {
+                opacity: 0;
+                transform: translateY(6px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        /* ── Card Panel ── */
+        .card-preview {
+            width: 100%;
+            max-width: 320px;
+            height: 175px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #2D1F6E 0%, #7C3AED 60%, #A78BFA 100%);
+            border-radius: 16px;
+            padding: 20px 22px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 30px rgba(124, 58, 237, 0.2);
+        }
+
+        .card-preview::before {
+            content: '';
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .card-chip {
+            width: 38px;
+            height: 28px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            margin-bottom: 18px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px;
+            padding: 4px;
+        }
+
+        .chip-cell {
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 2px;
+        }
+
+        .card-number-preview {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            color: white;
+            letter-spacing: 3px;
+            margin-bottom: 14px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-bottom {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .card-label {
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        .card-value {
+            color: white;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .card-brand {
+            position: absolute;
+            top: 18px;
+            right: 20px;
+            font-size: 1.5rem;
+            opacity: 0.9;
+        }
+
+        /* Card form */
+        .pay-input {
+            width: 100%;
+            background: rgba(167, 139, 250, 0.07);
+            border: 1px solid rgba(167, 139, 250, 0.2);
+            border-radius: 10px;
+            padding: 11px 14px;
+            color: white;
+            font-size: 0.875rem;
+            outline: none;
+            margin-bottom: 12px;
+            box-sizing: border-box;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .pay-input:focus {
+            border-color: rgba(167, 139, 250, 0.6);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+        }
+
+        .pay-input::placeholder {
+            color: rgba(148, 163, 184, 0.5);
+        }
+
+        .pay-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .pay-input-label {
+            font-size: 0.75rem;
+            color: #A78BFA;
+            margin-bottom: 5px;
+            font-weight: 600;
+            display: block;
+        }
+
+        /* ── QR Panel ── */
+        .qr-wrap {
+            background: white;
+            border-radius: 14px;
+            padding: 16px;
+            display: inline-block;
+            margin: 0 auto 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px rgba(124, 58, 237, 0.3);
+        }
+
+        .qr-wrap img {
+            width: 180px;
+            height: 180px;
+            display: block;
+        }
+
+        .upi-apps {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .upi-app {
+            background: rgba(167, 139, 250, 0.1);
+            border: 1px solid rgba(167, 139, 250, 0.2);
+            border-radius: 10px;
+            padding: 8px 14px;
+            color: #C4B5FD;
+            font-size: 0.78rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: default;
+        }
+
+        /* ── Net Banking Panel ── */
+        .bank-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .bank-option {
+            background: rgba(167, 139, 250, 0.07);
+            border: 2px solid rgba(167, 139, 250, 0.15);
+            border-radius: 12px;
+            padding: 12px 10px;
+            color: #C4B5FD;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .bank-option:hover {
+            border-color: rgba(167, 139, 250, 0.5);
+            background: rgba(124, 58, 237, 0.15);
+            color: #E9D5FF;
+            transform: translateY(-2px);
+        }
+
+        .bank-option.selected {
+            border-color: #A78BFA;
+            background: rgba(124, 58, 237, 0.25);
+            color: white;
+            box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
+        }
+
+        .bank-option i {
+            font-size: 1.1rem;
+            color: #A78BFA;
+        }
+
+        .bank-netid-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* ── Pay CTA ── */
+        .pay-cta-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .btn-pay-cancel {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            color: #F87171;
+            padding: 12px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-pay-cancel:hover {
+            background: rgba(239, 68, 68, 0.2);
+        }
+
+        .btn-pay-now {
+            flex: 1;
+            background: linear-gradient(135deg, #7C3AED, #A78BFA);
+            border: none;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.25s;
+        }
+
+        .btn-pay-now:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.55);
+        }
+
+        .secure-note {
+            text-align: center;
+            font-size: 0.71rem;
+            color: rgba(148, 163, 184, 0.6);
+            margin-top: 12px;
+        }
+
+        .secure-note i {
+            color: #10B981;
+            margin-right: 4px;
+        }
+    </style>
+    <link rel="stylesheet" href="css/chatbot.css">
+</head>
+
+<body>
+    <div class="nt-orbs">
+        <div class="nt-orb nt-orb-1"></div>
+        <div class="nt-orb nt-orb-2"></div>
+    </div>
+
+    <!-- NAV -->
+    <nav class="nt-nav">
+        <div class="nt-nav-inner">
+            <a href="index.html" class="nt-logo">
+                <div class="nt-logo-icon"><i class="fas fa-atom"></i></div>
+                Nanotechs
+            </a>
+            <ul class="nt-nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li class="nt-dropdown">
+                    <a href="#">Rooms <i class="fas fa-chevron-down" style="font-size:0.7rem;margin-left:4px"></i></a>
+                    <div class="nt-dropdown-menu">
+                        <a href="livingroom.html">Living Room</a>
+                        <a href="bedroom.html">Bedroom</a>
+                        <a href="kitchen.html">Kitchen</a>
+                        <a href="bathroom.html">Bathroom</a>
+                        <a href="garage.html">Garage</a>
+                        <a href="hall.html">Hall</a>
+                        <a href="entertainmentroom.html">Entertainment</a>
+                        <a href="garden.html">Garden</a>
+                    </div>
+                </li>
+                <li><a href="order_history.html">Orders</a></li>
+            </ul>
+            <div class="nt-nav-actions">
+                <button class="nt-theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
+                <a href="cart.html" class="nt-cart-btn">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="nt-cart-badge" id="cartBadge">0</span>
+                </a>
+                <a href="login.html" class="nt-btn-primary" style="padding:10px 22px;font-size:0.85rem">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="nt-cart-wrap">
+        <div class="nt-container">
+            <!-- Page header -->
+            <div style="padding-top:40px;margin-bottom:8px">
+                <h1 style="font-family:'Orbitron',sans-serif;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:700">
+                    Your <span
+                        style="background:linear-gradient(135deg,#A78BFA,#F472B6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Cart</span>
+                </h1>
+                <p style="color:var(--nt-text2);margin-top:4px;font-size:0.9rem" id="itemCountLabel">0 items</p>
+            </div>
+
+            <div class="cart-grid">
+                <!-- Cart Items -->
+                <div class="cart-items-panel" id="cartItemsContainer">
+                    <div class="empty-cart">
+                        <span class="empty-cart-icon"><i class="fas fa-shopping-bag"></i></span>
+                        <p>Your cart is empty.</p>
+                        <a href="index.html" class="nt-btn-secondary"><span>Continue Shopping</span></a>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="summary-panel">
+                    <div class="summary-title">ORDER SUMMARY</div>
+                    <div class="summary-row"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+                    <div class="summary-row"><span>Shipping</span><span style="color:#10B981">Free</span></div>
+                    <div class="summary-row"><span>Tax (GST 18%)</span><span id="taxAmt">₹0</span></div>
+                    <div class="summary-total">
+                        <span>Total</span><span id="total">₹0</span>
+                    </div>
+
+                    <div class="nt-checkout-section">
+                        <div class="nt-checkout-section-title">CHECKOUT DETAILS</div>
+                        <form id="checkoutForm" onsubmit="processCheckout(event)">
+                            <div style="margin-bottom:12px">
+                                <label class="nt-checkout-label">Full Name</label>
+                                <input type="text" id="cName" placeholder="Your full name" required class="nt-input">
+                            </div>
+                            <div style="margin-bottom:12px">
+                                <label class="nt-checkout-label">Email Address</label>
+                                <input type="email" id="cEmail" placeholder="email@example.com" required
+                                    class="nt-input">
+                            </div>
+                            <div style="margin-bottom:18px">
+                                <label class="nt-checkout-label">Shipping Address</label>
+                                <textarea id="cAddr" placeholder="Full shipping address" required class="nt-input"
+                                    rows="3"></textarea>
+                            </div>
+                            <button type="submit" class="nt-btn-buy" style="width:100%;justify-content:center"
+                                id="checkoutBtn">
+                                <i class="fas fa-lock"></i> Proceed to Payment
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════
+         3-TAB PAYMENT MODAL
+    ═══════════════════════════════════ -->
+    <div class="pay-modal" id="paymentModal">
+        <div class="pay-modal-box">
+
+            <!-- Header -->
+            <div class="pay-modal-header">
+                <div>
+                    <div style="font-size:0.72rem;color:#A78BFA;margin-bottom:4px;font-weight:600">
+                        <i class="fas fa-shield-alt" style="color:#10B981;margin-right:4px"></i>
+                        SECURE CHECKOUT
+                    </div>
+                    <div class="pay-modal-title">Complete Payment</div>
+                </div>
+                <div class="pay-modal-total" id="modalTotal">₹0</div>
+            </div>
+
+            <!-- Payment Method Tabs -->
+            <div class="pay-tabs" role="tablist">
+                <button class="pay-tab active" id="tab-card" onclick="switchPayTab('card')" role="tab">
+                    <i class="fas fa-credit-card"></i> Card
+                </button>
+                <button class="pay-tab" id="tab-qr" onclick="switchPayTab('qr')" role="tab">
+                    <i class="fas fa-qrcode"></i> UPI/QR
+                </button>
+                <button class="pay-tab" id="tab-nb" onclick="switchPayTab('nb')" role="tab">
+                    <i class="fas fa-university"></i> Net Banking
+                </button>
+            </div>
+
+            <!-- Panel: Card -->
+            <div class="pay-panels">
+                <div class="pay-panel active" id="panel-card">
+                    <!-- Card visual preview -->
+                    <div class="card-preview">
+                        <div class="card-chip">
+                            <div class="chip-cell"></div>
+                            <div class="chip-cell"></div>
+                            <div class="chip-cell"></div>
+                            <div class="chip-cell"></div>
+                        </div>
+                        <div class="card-number-preview" id="cvCardNum">•••• •••• •••• ••••</div>
+                        <div class="card-bottom">
+                            <div>
+                                <div class="card-label">Card Holder</div>
+                                <div class="card-value" id="cvName">YOUR NAME</div>
+                            </div>
+                            <div>
+                                <div class="card-label">Expires</div>
+                                <div class="card-value" id="cvExp">MM/YY</div>
+                            </div>
+                        </div>
+                        <div class="card-brand" id="cvBrand"><i class="fas fa-credit-card"></i></div>
+                    </div>
+
+                    <!-- Card form -->
+                    <div>
+                        <label class="pay-input-label">Card Number</label>
+                        <input class="pay-input" id="cardNum" type="text" placeholder="1234 5678 9012 3456"
+                            maxlength="19" inputmode="numeric" oninput="formatCardNum(this);updateCardPreview()">
+
+                        <label class="pay-input-label">Card Holder Name</label>
+                        <input class="pay-input" id="cardName" type="text" placeholder="Name on card"
+                            oninput="document.getElementById('cvName').textContent = this.value.toUpperCase() || 'YOUR NAME'">
+
+                        <div class="pay-row">
+                            <div>
+                                <label class="pay-input-label">Expiry</label>
+                                <input class="pay-input" id="cardExp" type="text" placeholder="MM/YY" maxlength="5"
+                                    inputmode="numeric"
+                                    oninput="formatExpiry(this);document.getElementById('cvExp').textContent = this.value || 'MM/YY'">
+                            </div>
+                            <div>
+                                <label class="pay-input-label">CVV</label>
+                                <input class="pay-input" id="cardCvv" type="password" placeholder="•••" maxlength="4"
+                                    inputmode="numeric">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pay-cta-row">
+                        <button class="btn-pay-cancel" onclick="closePaymentModal()"><i class="fas fa-times"></i>
+                            Cancel</button>
+                        <button class="btn-pay-now" onclick="confirmPayment()">
+                            <i class="fas fa-lock"></i> Pay <span id="cardPayAmt">₹0</span>
+                        </button>
+                    </div>
+                    <div class="secure-note"><i class="fas fa-lock"></i> 256-bit SSL encrypted · Safe &amp; Secure</div>
+                </div>
+
+                <!-- Panel: QR / UPI -->
+                <div class="pay-panel" id="panel-qr" style="text-align:center">
+                    <div class="upi-apps">
+                        <div class="upi-app"><i class="fas fa-mobile-alt"></i> GPay</div>
+                        <div class="upi-app"><i class="fas fa-mobile-alt"></i> PhonePe</div>
+                        <div class="upi-app"><i class="fas fa-mobile-alt"></i> Paytm</div>
+                        <div class="upi-app"><i class="fas fa-mobile-alt"></i> BHIM</div>
+                    </div>
+                    <div class="qr-wrap">
+                        <img id="paymentQr" src="" alt="Payment QR" style="width:180px;height:180px;display:block">
+                    </div>
+                    <p style="color:#A78BFA;font-size:0.8rem;margin:0 0 16px">Scan with any UPI app to pay</p>
+                    <div class="pay-cta-row">
+                        <button class="btn-pay-cancel" onclick="closePaymentModal()"><i class="fas fa-times"></i>
+                            Cancel</button>
+                        <button class="btn-pay-now" onclick="confirmPayment()">
+                            <i class="fas fa-check-circle"></i> Payment Done
+                        </button>
+                    </div>
+                    <div class="secure-note"><i class="fas fa-lock"></i> UPI payments are instant &amp; secure</div>
+                </div>
+
+                <!-- Panel: Net Banking -->
+                <div class="pay-panel" id="panel-nb">
+                    <div class="bank-grid">
+                        <div class="bank-option" onclick="selectBank(this,'SBI')"><i class="fas fa-university"></i> SBI
+                        </div>
+                        <div class="bank-option" onclick="selectBank(this,'HDFC')"><i class="fas fa-university"></i>
+                            HDFC</div>
+                        <div class="bank-option" onclick="selectBank(this,'ICICI')"><i class="fas fa-university"></i>
+                            ICICI</div>
+                        <div class="bank-option" onclick="selectBank(this,'Axis')"><i class="fas fa-university"></i>
+                            Axis</div>
+                        <div class="bank-option" onclick="selectBank(this,'Kotak')"><i class="fas fa-university"></i>
+                            Kotak</div>
+                        <div class="bank-option" onclick="selectBank(this,'PNB')"><i class="fas fa-university"></i> PNB
+                        </div>
+                        <div class="bank-option" onclick="selectBank(this,'BoB')"><i class="fas fa-university"></i> Bank
+                            of Baroda</div>
+                        <div class="bank-option" onclick="selectBank(this,'Yes Bank')"><i class="fas fa-university"></i>
+                            Yes Bank</div>
+                    </div>
+                    <label class="pay-input-label">Net Banking User ID</label>
+                    <input class="pay-input" id="nbUserId" placeholder="Enter your User ID">
+                    <label class="pay-input-label">Password</label>
+                    <input class="pay-input" id="nbPass" type="password" placeholder="Enter password">
+                    <div class="pay-cta-row">
+                        <button class="btn-pay-cancel" onclick="closePaymentModal()"><i class="fas fa-times"></i>
+                            Cancel</button>
+                        <button class="btn-pay-now" onclick="confirmPayment()">
+                            <i class="fas fa-lock"></i> Login &amp; Pay
+                        </button>
+                    </div>
+                    <div class="secure-note"><i class="fas fa-lock"></i> 2FA protected · Your credentials are never
+                        stored</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="nt-toast" id="nt-toast"><span class="nt-toast-icon"><i class="fas fa-check-circle"></i></span><span
+            id="nt-toast-msg"></span></div>
+
+    <script src="jss/user-manager.js"></script>
+    <script>
+        // Theme
+        (function () { const t = localStorage.getItem('nt-theme') || 'dark'; document.documentElement.setAttribute('data-theme', t); })();
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            const h = document.documentElement; const n = h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            h.setAttribute('data-theme', n); localStorage.setItem('nt-theme', n);
+        });
+
+        function showToast(msg) {
+            const t = document.getElementById('nt-toast'); document.getElementById('nt-toast-msg').textContent = msg;
+            t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2800);
+        }
+
+        // Ripple helper
+        function addRipple(btn) {
+            btn.addEventListener('click', function (e) {
+                const r = document.createElement('span'); r.className = 'ripple';
+                const rc = this.getBoundingClientRect(); const sz = Math.max(rc.width, rc.height);
+                r.style.cssText = `position:absolute;border-radius:50%;background:rgba(255,255,255,0.3);transform:scale(0);animation:rippleAnim 0.6s linear;width:${sz}px;height:${sz}px;left:${e.clientX - rc.left - sz / 2}px;top:${e.clientY - rc.top - sz / 2}px;pointer-events:none`;
+                this.appendChild(r); setTimeout(() => r.remove(), 700);
+            });
+        }
+
+        function renderCart() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const container = document.getElementById('cartItemsContainer');
+            const badge = document.getElementById('cartBadge');
+            const totalItems = cart.reduce((s, i) => s + (i.quantity || 1), 0);
+            if (badge) badge.textContent = totalItems;
+            document.getElementById('itemCountLabel').textContent = totalItems + (totalItems === 1 ? ' item' : ' items');
+
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="empty-cart">
+          <span class="empty-cart-icon"><i class="fas fa-shopping-bag"></i></span>
+          <p>Your cart is empty.</p>
+          <a href="index.html" class="nt-btn-secondary" style="margin-top:8px"><span>Continue Shopping</span></a>
+        </div>`;
+                document.getElementById('subtotal').textContent = '₹0';
+                document.getElementById('taxAmt').textContent = '₹0';
+                document.getElementById('total').textContent = '₹0';
+                return;
+            }
+
+            let html = ''; let subtotal = 0;
+            cart.forEach((item, idx) => {
+                const price = item.price || 0; const qty = item.quantity || 1;
+                subtotal += price * qty;
+                html += `<div class="cart-item" id="item-${idx}">
+          <div class="item-img"><img src="${item.image || 'https://via.placeholder.com/88'}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/88'"></div>
+          <div class="item-details">
+            <div class="item-name">${item.name}</div>
+            <div class="item-price">₹${price.toLocaleString()}</div>
+            <div class="qty-ctrl">
+              <button class="qty-btn" onclick="updateQty(${idx},-1)">−</button>
+              <span class="qty-val">${qty}</span>
+              <button class="qty-btn" onclick="updateQty(${idx},1)">+</button>
+            </div>
+          </div>
+          <button class="remove-btn" onclick="removeItem(${idx})" title="Remove"><i class="fas fa-trash-can"></i></button>
+        </div>`;
+            });
+            container.innerHTML = html;
+            const tax = Math.round(subtotal * 0.18);
+            document.getElementById('subtotal').textContent = '₹' + subtotal.toLocaleString();
+            document.getElementById('taxAmt').textContent = '₹' + tax.toLocaleString();
+            document.getElementById('total').textContent = '₹' + (subtotal + tax).toLocaleString();
+
+            // Add ripple to qty-btns
+            document.querySelectorAll('.qty-btn').forEach(addRipple);
+        }
+
+        function updateQty(idx, d) {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            if (cart[idx]) { cart[idx].quantity = Math.max(1, (cart[idx].quantity || 1) + d); localStorage.setItem('cart', JSON.stringify(cart)); renderCart(); }
+        }
+
+        function removeItem(idx) {
+            const el = document.getElementById('item-' + idx);
+            if (el) { el.style.animation = 'fadeOutRight 0.35s ease forwards'; setTimeout(() => { const cart = JSON.parse(localStorage.getItem('cart')) || []; cart.splice(idx, 1); localStorage.setItem('cart', JSON.stringify(cart)); renderCart(); }, 350); }
+            else { const cart = JSON.parse(localStorage.getItem('cart')) || []; cart.splice(idx, 1); localStorage.setItem('cart', JSON.stringify(cart)); renderCart(); }
+        }
+
+        /* ── Payment Tab Helpers ── */
+        function switchPayTab(tab) {
+            ['card', 'qr', 'nb'].forEach(t => {
+                document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+                document.getElementById('panel-' + t).classList.toggle('active', t === tab);
+            });
+        }
+
+        function selectBank(el, name) {
+            document.querySelectorAll('.bank-option').forEach(b => b.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+
+        function formatCardNum(input) {
+            let val = input.value.replace(/\D/g, '').substring(0, 16);
+            input.value = val.replace(/(\d{4})(?=\d)/g, '$1 ');
+            // Detect card brand
+            const brand = document.getElementById('cvBrand');
+            if (!brand) return;
+            if (/^4/.test(val)) brand.innerHTML = '<i class="fab fa-cc-visa" style="font-size:1.8rem"></i>';
+            else if (/^5[1-5]/.test(val)) brand.innerHTML = '<i class="fab fa-cc-mastercard" style="font-size:1.8rem"></i>';
+            else if (/^3[47]/.test(val)) brand.innerHTML = '<i class="fab fa-cc-amex" style="font-size:1.8rem"></i>';
+            else brand.innerHTML = '<i class="fas fa-credit-card"></i>';
+        }
+
+        function formatExpiry(input) {
+            let val = input.value.replace(/\D/g, '').substring(0, 4);
+            if (val.length > 2) val = val.substring(0, 2) + '/' + val.substring(2);
+            input.value = val;
+        }
+
+        function updateCardPreview() {
+            const num = document.getElementById('cardNum').value || '';
+            const padded = (num + '•'.repeat(16)).substring(0, 19).replace(/(.{4})/g, '$1 ').trim();
+            const el = document.getElementById('cvCardNum');
+            if (el) el.textContent = padded.substring(0, 23);
+        }
+
+        function processCheckout(e) {
+            e.preventDefault();
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            if (!cart.length) { showToast('Cart is empty!'); return; }
+            const sub = cart.reduce((s, i) => s + (i.price || 0) * (i.quantity || 1), 0);
+            const total = sub + Math.round(sub * 0.18);
+            const fmt = '₹' + total.toLocaleString('en-IN');
+            document.getElementById('modalTotal').textContent = fmt;
+            const cardAmt = document.getElementById('cardPayAmt');
+            if (cardAmt) cardAmt.textContent = fmt;
+            const upiLink = `upi://pay?pa=9080240408@nyes&pn=Nanotechs&am=${total}&cu=INR`;
+            document.getElementById('paymentQr').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiLink)}`;
+            document.getElementById('paymentModal').classList.add('open');
+            switchPayTab('card'); // always open on Card tab
+        }
+
+        function closePaymentModal() { document.getElementById('paymentModal').classList.remove('open'); }
+
+        async function confirmPayment() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const sub = cart.reduce((s, i) => s + (i.price || 0) * (i.quantity || 1), 0);
+            const total = sub + Math.round(sub * 0.18);
+            const name = document.getElementById('cName').value;
+            const email = document.getElementById('cEmail').value;
+            const addr = document.getElementById('cAddr').value;
+
+            // Detect active payment method tab
+            const isCard = document.getElementById('tab-card').classList.contains('active');
+            const isQR = document.getElementById('tab-qr').classList.contains('active');
+            const method = isCard
+                ? ('Card ···· ' + (document.getElementById('cardNum').value || '').replace(/\s/g, '').slice(-4) || '····')
+                : isQR ? 'UPI / QR Code' : ('Net Banking – ' + (document.querySelector('.bank-option.selected')?.textContent.trim() || ''));
+
+            // Save for bill.html to read
+            const orderId = 'ORD-' + Date.now().toString(36).toUpperCase();
+            sessionStorage.setItem('lastOrder', JSON.stringify({ name, email, address: addr, method, items: cart, orderId }));
+
+            // Try API, fall back to client-side redirect
+            try {
+                const res = await fetch('api/add_order.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, email, items: JSON.stringify(cart), total }) });
+                const result = await res.json();
+                if (result.success) {
+                    localStorage.removeItem('cart');
+                    window.location.href = `bill.html?order_id=${result.id || orderId}`;
+                } else {
+                    showToast('Order failed: ' + (result.error || 'Unknown error'));
+                }
+            } catch (err) {
+                // API unavailable — still redirect to bill.html with client-side data
+                localStorage.removeItem('cart');
+                window.location.href = `bill.html?order_id=${orderId}`;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', renderCart);
+        // Ripple on checkout btn
+        setTimeout(() => { const cb = document.getElementById('checkoutBtn'); if (cb) addRipple(cb); }, 500);
+    </script>
+
+    <style>
+        @keyframes fadeOutRight {
+            to {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+        }
+    </style>
+    <script src="jss/chatbot.js"></script>
+</body>
+
+</html>

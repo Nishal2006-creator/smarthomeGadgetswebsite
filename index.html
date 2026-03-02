@@ -1,0 +1,1753 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nanotechs – Smart Living, Powered by Nanotechs</title>
+    <meta name="description"
+        content="Transform your home with Nanotechs smart devices. Premium AI-powered home automation for the 2026 lifestyle.">
+
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;600;700;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Theme -->
+    <link rel="stylesheet" href="css/nanotechs-theme.css">
+    <link rel="stylesheet" href="css/violet-glass.css">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Swiper JS for 3D Slider -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        /* ════════════════════════════════════════
+           INDEX – 3D GLASSMORPHISM ENHANCEMENTS
+        ════════════════════════════════════════ */
+
+        /* ── HERO ── */
+        .nt-hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 72px;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse 100% 80% at 70% 30%, rgba(124, 58, 237, 0.22) 0%, transparent 60%),
+                radial-gradient(ellipse 70% 90% at 15% 70%, rgba(167, 139, 250, 0.18) 0%, transparent 55%),
+                radial-gradient(ellipse 60% 60% at 90% 80%, rgba(236, 72, 153, 0.12) 0%, transparent 50%),
+                var(--nt-bg);
+        }
+
+        /* Scanline overlay — violet tint */
+        .nt-hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(167, 139, 250, 0.012) 3px, rgba(167, 139, 250, 0.012) 4px);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .nt-hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 80px 32px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .nt-hero-headline {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            font-weight: 900;
+            line-height: 1.1;
+            color: var(--nt-text);
+            margin-bottom: 24px;
+            text-shadow: 0 0 80px rgba(59, 130, 246, 0.15);
+        }
+
+        .nt-hero-headline .nt-grad-text {
+            background: linear-gradient(135deg, #A78BFA 0%, #c084fc 50%, #F472B6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            filter: drop-shadow(0 0 40px rgba(167, 139, 250, 0.55));
+        }
+
+        .nt-hero-sub {
+            font-size: 1.1rem;
+            color: var(--nt-text2);
+            line-height: 1.8;
+            margin-bottom: 40px;
+            max-width: 440px;
+        }
+
+        .nt-hero-btns {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .nt-hero-right {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            perspective: 800px;
+        }
+
+        /* 3D Floating badges */
+        .nt-hero-badge {
+            position: absolute;
+            background: rgba(167, 139, 250, 0.12);
+            backdrop-filter: var(--nt-blur-sm);
+            -webkit-backdrop-filter: var(--nt-blur-sm);
+            border: 1px solid rgba(167, 139, 250, 0.3);
+            border-radius: 40px;
+            padding: 8px 16px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--nt-text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            animation: badgeFloat 6s ease-in-out infinite;
+            box-shadow: 0 8px 32px rgba(124, 58, 237, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            transform-style: preserve-3d;
+        }
+
+        .nt-hero-badge i {
+            color: #C4B5FD;
+        }
+
+        .nt-hero-badge-1 {
+            top: 10%;
+            left: -20px;
+            animation-delay: 0s;
+        }
+
+        .nt-hero-badge-2 {
+            top: 50%;
+            right: -30px;
+            animation-delay: 2s;
+        }
+
+        .nt-hero-badge-3 {
+            bottom: 15%;
+            left: 5%;
+            animation-delay: 4s;
+        }
+
+        @keyframes badgeFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) rotateX(0deg);
+            }
+
+            50% {
+                transform: translateY(-12px) rotateX(3deg);
+            }
+        }
+
+        /* ── HERO GRID BG ── */
+        .nt-hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(59, 130, 246, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.06) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+            pointer-events: none;
+            animation: gridDrift 20s linear infinite;
+        }
+
+        @keyframes gridDrift {
+            from {
+                background-position: 0 0;
+            }
+
+            to {
+                background-position: 60px 60px;
+            }
+        }
+
+        /* ── SHOWROOM GRID ── */
+        .nt-showroom-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+        }
+
+        .nt-platform-label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--nt-text);
+            margin-top: 16px;
+            margin-bottom: 4px;
+        }
+
+        .nt-platform-sub {
+            font-size: 0.8rem;
+            color: var(--nt-text2);
+        }
+
+        /* 3D device icon hover */
+        .nt-device-icon {
+            font-size: 4rem;
+            margin: 12px auto;
+            display: block;
+            filter: drop-shadow(0 8px 24px rgba(34, 211, 238, 0.4));
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.4s;
+        }
+
+        .nt-platform:hover .nt-device-icon {
+            transform: translateY(-16px) scale(1.12) rotateY(-10deg);
+            filter: drop-shadow(0 16px 40px rgba(34, 211, 238, 0.7));
+        }
+
+        /* Platform glass card 3D */
+        .nt-platform {
+            background: var(--nt-glass-mid);
+            backdrop-filter: var(--nt-blur);
+            -webkit-backdrop-filter: var(--nt-blur);
+            border: 1px solid var(--nt-border);
+            border-radius: var(--nt-radius-sm);
+            padding: 32px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .nt-platform::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.6), transparent);
+            transition: opacity 0.3s;
+        }
+
+        .nt-platform::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 100%, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
+            transition: opacity 0.4s;
+            opacity: 0;
+        }
+
+        .nt-platform:hover {
+            transform: translateY(-12px) rotateX(4deg) scale(1.02);
+            border-color: rgba(34, 211, 238, 0.4);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4), 0 0 40px rgba(59, 130, 246, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .nt-platform:hover::after {
+            opacity: 1;
+        }
+
+        /* Platform glow bar */
+        .nt-platform-glow {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--nt-blue), transparent);
+            opacity: 0.5;
+            transition: opacity 0.3s;
+        }
+
+        .nt-platform:hover .nt-platform-glow {
+            opacity: 1;
+        }
+
+        /* ── FEATURES ── */
+        .nt-feature-card {
+            background: var(--nt-glass);
+            backdrop-filter: var(--nt-blur-sm);
+            border: 1px solid var(--nt-border2);
+            border-radius: var(--nt-radius-sm);
+            padding: 32px 28px;
+            transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+
+        .nt-feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--nt-cyan), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .nt-feature-card:hover {
+            border-color: rgba(34, 211, 238, 0.35);
+            transform: translateY(-8px) rotateX(3deg);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), 0 0 30px rgba(34, 211, 238, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            background: var(--nt-glass-mid);
+        }
+
+        .nt-feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .nt-feature-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: var(--nt-radius-xs);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .nt-feature-icon::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(34, 211, 238, 0.1));
+            z-index: -1;
+            filter: blur(8px);
+        }
+
+        /* ── PRODUCT GRID ── */
+        .nt-product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 24px;
+            perspective: 1200px;
+        }
+
+        .nt-product-card {
+            background: var(--nt-glass-mid);
+            backdrop-filter: var(--nt-blur);
+            border: 1px solid var(--nt-border2);
+            border-radius: var(--nt-radius);
+            overflow: hidden;
+            transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        .nt-product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--nt-blue), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 2;
+        }
+
+        .nt-product-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.04) 0%, rgba(34, 211, 238, 0.02) 100%);
+            pointer-events: none;
+        }
+
+        .nt-product-card:hover {
+            transform: translateY(-14px) rotateX(4deg) rotateY(-2deg);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45), 0 0 40px rgba(59, 130, 246, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            border-color: rgba(34, 211, 238, 0.35);
+        }
+
+        .nt-product-card:hover::before {
+            opacity: 1;
+        }
+
+        .nt-product-card-img {
+            height: 200px;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(34, 211, 238, 0.06));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .nt-product-card-img::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 60%, rgba(15, 23, 42, 0.5) 100%);
+            pointer-events: none;
+        }
+
+        .nt-product-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.4s;
+        }
+
+        .nt-product-card:hover .nt-product-card-img img {
+            transform: scale(1.1);
+            filter: brightness(1.05) saturate(1.2);
+        }
+
+        .nt-product-card-body {
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .nt-product-card-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--nt-text);
+            margin-bottom: 6px;
+        }
+
+        .nt-product-card-price {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--nt-blue), var(--nt-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+        }
+
+        .nt-product-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            z-index: 3;
+            background: rgba(59, 130, 246, 0.85);
+            backdrop-filter: blur(4px);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        /* Add to Cart button with 3D press */
+        .nt-cart-add-btn {
+            width: 100%;
+            padding: 11px;
+            background: linear-gradient(135deg, var(--nt-blue), var(--nt-cyan));
+            border: none;
+            border-radius: var(--nt-radius-xs);
+            color: white;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 4px 16px rgba(59, 130, 246, 0.35), 0 1px 0 rgba(255, 255, 255, 0.15) inset;
+            z-index: 10;
+        }
+
+        .nt-cart-add-btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 28px rgba(59, 130, 246, 0.5), 0 0 40px rgba(34, 211, 238, 0.2);
+        }
+
+        .nt-cart-add-btn:active {
+            transform: scale(0.96) translateY(2px);
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+        }
+
+        /* ── SWIPER SLIDER OVERRIDES ── */
+        .nt-top-slider {
+            width: 100%;
+            padding-top: 40px;
+            padding-bottom: 60px;
+        }
+
+        .nt-top-slider .swiper-slide {
+            background-position: center;
+            background-size: cover;
+            width: 320px;
+            height: auto;
+        }
+
+        /* Fix swiper pagination dots position and style */
+        .swiper-pagination-bullet {
+            background: rgba(255, 255, 255, 0.2);
+            opacity: 1;
+            transform: scale(0.8);
+            transition: all 0.3s;
+        }
+
+        .swiper-pagination-bullet-active {
+            background: var(--nt-cyan);
+            transform: scale(1.2);
+            box-shadow: 0 0 10px rgba(34, 211, 238, 0.8);
+        }
+
+        /* ── TOP SELLING LOOP SLIDER ── */
+        .nt-loop-slider {
+            width: 100%;
+            padding: 20px 0;
+            overflow: hidden;
+        }
+
+        .nt-loop-slider .swiper-slide {
+            width: 280px;
+            height: auto;
+            opacity: 0.6;
+            transition: opacity 0.4s;
+        }
+
+        .nt-loop-slider .swiper-slide-active,
+        .nt-loop-slider .swiper-slide-next,
+        .nt-loop-slider .swiper-slide-prev {
+            opacity: 1;
+        }
+
+        /* ── REVIEWS ── */
+        .nt-review-card {
+            background: var(--nt-glass);
+            backdrop-filter: var(--nt-blur-sm);
+            border: 1px solid var(--nt-border2);
+            border-radius: var(--nt-radius-sm);
+            padding: 28px;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+
+        .nt-review-card:hover {
+            border-color: rgba(251, 191, 36, 0.3);
+            transform: translateY(-6px) rotateX(2deg);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3), 0 0 20px rgba(251, 191, 36, 0.08);
+            background: var(--nt-glass-mid);
+        }
+
+        .nt-review-stars {
+            color: #FBBF24;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        .nt-review-text {
+            font-size: 0.95rem;
+            color: var(--nt-text2);
+            line-height: 1.7;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .nt-review-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nt-review-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--nt-border);
+        }
+
+        /* ── FOOTER ── */
+        .nt-footer {
+            background: var(--nt-glass-mid);
+            backdrop-filter: var(--nt-blur);
+            border-top: 1px solid var(--nt-border);
+            padding: 60px 0 32px;
+            position: relative;
+        }
+
+        .nt-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--nt-blue), var(--nt-cyan), transparent);
+        }
+
+        .nt-footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .nt-footer a {
+            color: var(--nt-text2);
+            text-decoration: none;
+            font-size: 0.875rem;
+            line-height: 2.2;
+            transition: color var(--nt-transition), transform 0.2s;
+            display: block;
+        }
+
+        .nt-footer a:hover {
+            color: var(--nt-cyan);
+            transform: translateX(4px);
+        }
+
+        .nt-footer-title {
+            font-weight: 600;
+            color: var(--nt-text);
+            margin-bottom: 16px;
+            font-size: 0.875rem;
+            letter-spacing: 0.5px;
+        }
+
+        .nt-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .nt-social a {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--nt-glass-mid);
+            border: 1px solid var(--nt-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .nt-social a:hover {
+            background: var(--nt-grad-btn);
+            border-color: transparent;
+            color: white;
+            transform: translateY(-5px) scale(1.15);
+            box-shadow: var(--nt-glow-blue);
+        }
+
+        /* ── 3D SECTION GLASS PANELS ── */
+        .nt-section {
+            padding: 96px 0;
+            position: relative;
+        }
+
+        .nt-section-glass {
+            background: var(--nt-glass);
+            backdrop-filter: var(--nt-blur);
+            border-top: 1px solid var(--nt-border);
+            border-bottom: 1px solid var(--nt-border);
+        }
+
+        /* Section heading */
+        .nt-section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.6rem, 3vw, 2.4rem);
+            font-weight: 900;
+            color: var(--nt-text);
+            line-height: 1.2;
+        }
+
+        .nt-highlight {
+            background: linear-gradient(135deg, var(--nt-blue) 0%, var(--nt-cyan) 60%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nt-section-sub {
+            font-size: 1rem;
+            color: var(--nt-text2);
+            max-width: 540px;
+            line-height: 1.7;
+        }
+
+        /* ── STAT TILES ── */
+        .nt-stat-tile {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--nt-glass);
+            transition: all 0.3s;
+        }
+
+        .nt-stat-tile:hover {
+            background: var(--nt-glass-mid);
+        }
+
+        .nt-stat-num {
+            display: block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--nt-blue), var(--nt-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .nt-stat-label {
+            font-size: 0.82rem;
+            color: var(--nt-text3);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        /* ── UTILITY GRIDS ── */
+        .nt-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .nt-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+        }
+
+        @media(max-width:900px) {
+            .nt-grid-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nt-hero-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 60px 16px;
+            }
+
+            .nt-hero-sub {
+                max-width: 100%;
+            }
+
+            .nt-hero-btns {
+                justify-content: center;
+            }
+
+            .nt-hero-right {
+                margin-top: 40px;
+            }
+
+            .nt-footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width:600px) {
+            .nt-grid-4 {
+                grid-template-columns: 1fr;
+            }
+
+            .nt-footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ── CONTACT SECTION GLASS ── */
+        .nt-contact-card {
+            background: var(--nt-glass-mid);
+            backdrop-filter: var(--nt-blur);
+            border: 1px solid var(--nt-border);
+            border-radius: var(--nt-radius);
+            padding: 48px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nt-contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--nt-blue), var(--nt-cyan), #a78bfa);
+        }
+
+        .nt-contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .nt-contact-icon {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            background: var(--nt-glass-hi);
+            border: 1px solid var(--nt-border);
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.15);
+        }
+
+        /* Fade in up for scroll animations */
+        .nt-fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .nt-fade-up.visible {
+            animation: fadeInUp 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .nt-stagger>* {
+            opacity: 0;
+            transform: translateY(24px) scale(0.97);
+        }
+
+        /* ── VIOLET ORB OVERRIDES ── */
+        .nt-orb-1 {
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.5) 0%, rgba(124, 58, 237, 0.1) 60%, transparent 100%) !important;
+            width: 700px !important;
+            height: 700px !important;
+            top: -20% !important;
+            right: -10% !important;
+        }
+
+        .nt-orb-2 {
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.4) 0%, rgba(167, 139, 250, 0.08) 60%, transparent 100%) !important;
+            width: 600px !important;
+            height: 600px !important;
+            bottom: 10% !important;
+            left: -10% !important;
+        }
+
+        .nt-orb-3 {
+            background: radial-gradient(circle, rgba(244, 114, 182, 0.3) 0%, rgba(236, 72, 153, 0.06) 60%, transparent 100%) !important;
+            width: 500px !important;
+            height: 500px !important;
+            top: 50% !important;
+            left: 50% !important;
+        }
+
+        /* ── STAT STRIP VIOLET ── */
+        .nt-stat-tile {
+            border-left: 1px solid rgba(167, 139, 250, 0.1);
+            border-right: 1px solid rgba(167, 139, 250, 0.1);
+        }
+
+        .nt-stat-num {
+            background: linear-gradient(135deg, #A78BFA, #F472B6) !important;
+            -webkit-background-clip: text !important;
+            background-clip: text !important;
+        }
+
+        /* CTA primary button violet */
+        a.nt-btn-primary,
+        button.nt-btn-primary {
+            background: linear-gradient(135deg, #7C3AED, #A78BFA) !important;
+            box-shadow: 0 8px 28px rgba(124, 58, 237, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+        }
+
+        a.nt-btn-primary:hover,
+        button.nt-btn-primary:hover {
+            background: linear-gradient(135deg, #6D28D9, #C4B5FD) !important;
+            box-shadow: 0 12px 40px rgba(124, 58, 237, 0.6), 0 0 60px rgba(167, 139, 250, 0.2) !important;
+        }
+    </style>
+
+</head>
+
+<body>
+    <!-- Ambient Background Orbs -->
+    <div class="nt-orbs">
+        <div class="nt-orb nt-orb-1"></div>
+        <div class="nt-orb nt-orb-2"></div>
+        <div class="nt-orb nt-orb-3"></div>
+    </div>
+
+    <!-- ════════════════ NAVBAR ════════════════ -->
+    <nav class="nt-nav" id="nt-nav">
+        <div class="nt-nav-inner">
+            <!-- Logo -->
+            <a href="index.html" class="nt-logo">
+                <div class="nt-logo-icon"><i class="fas fa-atom"></i></div>
+                Nanotechs
+            </a>
+
+            <!-- Nav Links -->
+            <ul class="nt-nav-links" id="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li class="nt-dropdown">
+                    <a href="#">Rooms <i class="fas fa-chevron-down" style="font-size:0.7rem;margin-left:4px"></i></a>
+                    <div class="nt-dropdown-menu">
+                        <a href="livingroom.html"><i class="fas fa-couch" style="width:20px;color:var(--nt-cyan)"></i>
+                            Living Room</a>
+                        <a href="bedroom.html"><i class="fas fa-bed" style="width:20px;color:var(--nt-cyan)"></i>
+                            Bedroom</a>
+                        <a href="kitchen.html"><i class="fas fa-utensils" style="width:20px;color:var(--nt-cyan)"></i>
+                            Kitchen</a>
+                        <a href="bathroom.html"><i class="fas fa-bath" style="width:20px;color:var(--nt-cyan)"></i>
+                            Bathroom</a>
+                        <a href="garage.html"><i class="fas fa-car" style="width:20px;color:var(--nt-cyan)"></i>
+                            Garage</a>
+                        <a href="hall.html"><i class="fas fa-door-open" style="width:20px;color:var(--nt-cyan)"></i>
+                            Hall</a>
+                        <a href="entertainmentroom.html"><i class="fas fa-tv"
+                                style="width:20px;color:var(--nt-cyan)"></i> Entertainment</a>
+                        <a href="garden.html"><i class="fas fa-leaf" style="width:20px;color:var(--nt-cyan)"></i>
+                            Garden</a>
+                        <a href="swimmingpool.html"><i class="fas fa-water" style="width:20px;color:var(--nt-cyan)"></i>
+                            Pool</a>
+                    </div>
+                </li>
+                <li><a href="order_history.html">Orders</a></li>
+                <li><a href="#showroom">Showroom</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <!-- Actions -->
+            <div class="nt-nav-actions">
+                <button class="nt-theme-toggle" id="themeToggle" title="Toggle theme"
+                    aria-label="Toggle theme"></button>
+                <a href="cart.html" class="nt-cart-btn" title="Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="nt-cart-badge" id="cartBadge">0</span>
+                </a>
+                <a href="user_profile.html" class="nt-btn-icon" title="Profile"><i class="fas fa-user"></i></a>
+                <a href="login.html" class="nt-btn-primary" style="padding:10px 22px;font-size:0.85rem">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ════════════════ HERO ════════════════ -->
+    <section class="nt-hero" id="hero">
+        <div class="nt-hero-grid"></div>
+
+        <div class="nt-hero-inner">
+            <!-- Left: Copy -->
+            <div class="nt-hero-left nt-fade-up">
+                <div
+                    style="display:inline-flex;align-items:center;gap:8px;background:rgba(34,211,238,0.08);border:1px solid rgba(34,211,238,0.2);border-radius:30px;padding:6px 16px;font-size:0.8rem;font-weight:600;color:var(--nt-cyan);margin-bottom:24px">
+                    <span
+                        style="width:6px;height:6px;background:var(--nt-cyan);border-radius:50%;animation:orbPulse 2s infinite"></span>
+                    Next-Gen Smart Home — 2026
+                </div>
+                <h1 class="nt-hero-headline">
+                    Smart Living,<br>
+                    <span class="nt-grad-text">Powered by Nanotechs</span>
+                </h1>
+                <p class="nt-hero-sub">
+                    Transform every room into an intelligent environment. AI-powered devices that learn, adapt, and
+                    elevate your everyday life.
+                </p>
+                <div class="nt-hero-btns">
+                    <a href="#showroom" class="nt-btn-primary" id="exploreBtn">
+                        <i class="fas fa-sparkles"></i>
+                        Explore Showroom
+                    </a>
+                    <a href="livingroom.html" class="nt-btn-secondary">
+                        <span><i class="fas fa-play" style="margin-right:8px;font-size:0.8rem"></i>See Products</span>
+                    </a>
+                </div>
+
+                <!-- Trust badges -->
+                <div style="display:flex;gap:32px;margin-top:48px;flex-wrap:wrap">
+                    <div>
+                        <div
+                            style="font-family:'Orbitron',sans-serif;font-size:1.6rem;font-weight:900;background:linear-gradient(135deg,var(--nt-blue),var(--nt-cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">
+                            50K+</div>
+                        <div style="font-size:0.8rem;color:var(--nt-text2)">Happy Homes</div>
+                    </div>
+                    <div>
+                        <div
+                            style="font-family:'Orbitron',sans-serif;font-size:1.6rem;font-weight:900;background:linear-gradient(135deg,var(--nt-blue),var(--nt-cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">
+                            200+</div>
+                        <div style="font-size:0.8rem;color:var(--nt-text2)">Smart Devices</div>
+                    </div>
+                    <div>
+                        <div
+                            style="font-family:'Orbitron',sans-serif;font-size:1.6rem;font-weight:900;background:linear-gradient(135deg,var(--nt-blue),var(--nt-cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">
+                            4.9★</div>
+                        <div style="font-size:0.8rem;color:var(--nt-text2)">Avg. Rating</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: AI Core Sphere -->
+            <div class="nt-hero-right">
+                <div class="nt-ai-sphere-wrap" id="heroSphere">
+                    <div class="nt-sphere-ring"></div>
+                    <div class="nt-sphere-ring nt-sphere-ring-2"></div>
+                    <div class="nt-ai-sphere">
+                        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+                            <i class="fas fa-atom"
+                                style="font-size:4rem;color:rgba(34,211,238,0.7);filter:drop-shadow(0 0 20px rgba(34,211,238,0.5))"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating badges -->
+                <div class="nt-hero-badge nt-hero-badge-1">
+                    <i class="fas fa-brain"></i> AI Powered
+                </div>
+                <div class="nt-hero-badge nt-hero-badge-2">
+                    <i class="fas fa-shield-alt"></i> Bank-Grade Security
+                </div>
+                <div class="nt-hero-badge nt-hero-badge-3">
+                    <i class="fas fa-wifi"></i> Always Connected
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════ STATS STRIP ════════════════ -->
+    <div
+        style="background:var(--nt-glass-mid);backdrop-filter:var(--nt-blur);border-top:1px solid var(--nt-border);border-bottom:1px solid var(--nt-border)">
+        <div class="nt-container">
+            <div class="nt-grid-4" style="padding:40px 0;gap:0">
+                <div class="nt-stat-tile" style="border-radius:0;border:none;border-right:1px solid var(--nt-border)">
+                    <span class="nt-stat-num" data-target="50000">0</span>
+                    <span class="nt-stat-label">Smart Homes Powered</span>
+                </div>
+                <div class="nt-stat-tile" style="border-radius:0;border:none;border-right:1px solid var(--nt-border)">
+                    <span class="nt-stat-num" data-target="200">0</span>
+                    <span class="nt-stat-label">Connected Devices</span>
+                </div>
+                <div class="nt-stat-tile" style="border-radius:0;border:none;border-right:1px solid var(--nt-border)">
+                    <span class="nt-stat-num" data-target="99">0</span>
+                    <span class="nt-stat-label">% Uptime Guarantee</span>
+                </div>
+                <div class="nt-stat-tile" style="border-radius:0;border:none">
+                    <span class="nt-stat-num" data-target="24">0</span>
+                    <span class="nt-stat-label">7 AI Support Hours</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════════════════ SHOWROOM ════════════════ -->
+    <section class="nt-section" id="showroom">
+        <div class="nt-container">
+            <div style="text-align:center;margin-bottom:64px">
+                <div
+                    style="display:inline-block;background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.2);border-radius:30px;padding:6px 16px;font-size:0.8rem;font-weight:600;color:var(--nt-blue);margin-bottom:16px">
+                    <i class="fas fa-cube" style="margin-right:6px"></i>3D Showroom
+                </div>
+                <h2 class="nt-section-title">Explore Our <span class="nt-highlight">Smart Spaces</span></h2>
+                <p class="nt-section-sub" style="margin:16px auto 0">Hover over any device to see it come alive. Each
+                    ecosystem is designed to seamlessly integrate across every room.</p>
+            </div>
+
+            <div class="nt-showroom-grid nt-stagger" id="showroomGrid">
+                <a href="livingroom.html" class="nt-platform" style="text-decoration:none;display:block"
+                    data-color="59,130,246">
+                    <div class="nt-platform-glow"></div>
+                    <i class="fas fa-couch nt-device-icon" style="color:#3B82F6"></i>
+                    <div class="nt-platform-label">Living Room</div>
+                    <div class="nt-platform-sub">Entertainment & Ambiance</div>
+                </a>
+                <a href="bedroom.html" class="nt-platform" style="text-decoration:none;display:block"
+                    data-color="129,140,248">
+                    <div class="nt-platform-glow"
+                        style="background:linear-gradient(90deg,transparent,#818CF8,transparent)"></div>
+                    <i class="fas fa-bed nt-device-icon" style="color:#818CF8"></i>
+                    <div class="nt-platform-label">Bedroom</div>
+                    <div class="nt-platform-sub">Smart Sleep Solutions</div>
+                </a>
+                <a href="kitchen.html" class="nt-platform" style="text-decoration:none;display:block">
+                    <div class="nt-platform-glow"
+                        style="background:linear-gradient(90deg,transparent,#10B981,transparent)"></div>
+                    <i class="fas fa-utensils nt-device-icon" style="color:#10B981"></i>
+                    <div class="nt-platform-label">Kitchen</div>
+                    <div class="nt-platform-sub">Intelligent Cooking</div>
+                </a>
+                <a href="bathroom.html" class="nt-platform" style="text-decoration:none;display:block">
+                    <div class="nt-platform-glow"
+                        style="background:linear-gradient(90deg,transparent,#22D3EE,transparent)"></div>
+                    <i class="fas fa-bath nt-device-icon" style="color:#22D3EE"></i>
+                    <div class="nt-platform-label">Bathroom</div>
+                    <div class="nt-platform-sub">Wellness & Comfort</div>
+                </a>
+                <a href="garage.html" class="nt-platform" style="text-decoration:none;display:block">
+                    <div class="nt-platform-glow"
+                        style="background:linear-gradient(90deg,transparent,#F59E0B,transparent)"></div>
+                    <i class="fas fa-car nt-device-icon" style="color:#F59E0B"></i>
+                    <div class="nt-platform-label">Garage</div>
+                    <div class="nt-platform-sub">Smart Vehicle Systems</div>
+                </a>
+                <a href="garden.html" class="nt-platform" style="text-decoration:none;display:block">
+                    <div class="nt-platform-glow"
+                        style="background:linear-gradient(90deg,transparent,#84CC16,transparent)"></div>
+                    <i class="fas fa-leaf nt-device-icon" style="color:#84CC16"></i>
+                    <div class="nt-platform-label">Garden</div>
+                    <div class="nt-platform-sub">Automated Greenery</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════ TOP PRODUCTS ════════════════ -->
+    <section class="nt-section" style="padding-top:0" id="top-products">
+        <div class="nt-container">
+            <div
+                style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;flex-wrap:wrap;gap:16px">
+                <div>
+                    <h2 class="nt-section-title">Top Rated <span class="nt-highlight">Gear</span></h2>
+                    <p class="nt-section-sub" style="margin-top:8px">AI-curated picks based on ratings and real user
+                        reviews.</p>
+                </div>
+                <a href="livingroom.html" class="nt-btn-secondary"><span>View All <i class="fas fa-arrow-right"
+                            style="margin-left:6px;font-size:0.8rem"></i></span></a>
+            </div>
+
+            <div class="swiper nt-top-slider" id="topRatedSwiper">
+                <div class="swiper-wrapper" id="featured-grid">
+                    <div style="text-align:center;width:100%;color:var(--nt-text2);padding:40px">
+                        <i class="fas fa-circle-notch fa-spin"
+                            style="font-size:2rem;color:var(--nt-cyan);margin-bottom:12px;display:block"></i>
+                        Loading top picks...
+                    </div>
+                </div>
+                <!-- Add Pagination -->
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════ TOP SELLING ════════════════ -->
+    <section class="nt-section"
+        style="padding-top:0; background: radial-gradient(ellipse at bottom, rgba(167, 139, 250, 0.05) 0%, transparent 70%);"
+        id="top-selling">
+        <div class="nt-container">
+            <div style="text-align:center;margin-bottom:48px">
+                <h2 class="nt-section-title">Top Selling <span class="nt-highlight">Products</span></h2>
+                <p class="nt-section-sub" style="margin:8px auto 0">The most popular smart home devices chosen by our
+                    community.</p>
+            </div>
+
+            <div class="swiper nt-loop-slider" id="topSellingSwiper">
+                <div class="swiper-wrapper" id="selling-grid">
+                    <div style="text-align:center;width:100%;color:var(--nt-text2);padding:40px">
+                        <i class="fas fa-circle-notch fa-spin"
+                            style="font-size:2rem;color:var(--nt-violet);margin-bottom:12px;display:block"></i>
+                        Loading best sellers...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════ FEATURES ════════════════ -->
+    <section class="nt-section" style="background:var(--nt-glass);backdrop-filter:var(--nt-blur);">
+        <div class="nt-container">
+            <div style="text-align:center;margin-bottom:64px">
+                <h2 class="nt-section-title">Why <span class="nt-highlight">Nanotechs</span>?</h2>
+                <p class="nt-section-sub" style="margin:16px auto 0">Purpose-built for the modern connected home, with
+                    enterprise-grade reliability.</p>
+            </div>
+            <div class="nt-grid-3 nt-stagger">
+                <div class="nt-feature-card nt-fade-up">
+                    <div class="nt-feature-icon" style="background:rgba(59,130,246,0.12)"><i class="fas fa-brain"
+                            style="color:var(--nt-blue)"></i></div>
+                    <h3 style="font-weight:700;margin-bottom:10px;font-size:1.05rem">Real-Time AI</h3>
+                    <p style="color:var(--nt-text2);font-size:0.9rem;line-height:1.7">Devices learn your habits and
+                        adapt automatically. No manual configuration needed.</p>
+                </div>
+                <div class="nt-feature-card nt-fade-up">
+                    <div class="nt-feature-icon" style="background:rgba(34,211,238,0.12)"><i
+                            class="fas fa-shield-halved" style="color:var(--nt-cyan)"></i></div>
+                    <h3 style="font-weight:700;margin-bottom:10px;font-size:1.05rem">Military Security</h3>
+                    <p style="color:var(--nt-text2);font-size:0.9rem;line-height:1.7">End-to-end encrypted
+                        communications. Your home data stays yours, always.</p>
+                </div>
+                <div class="nt-feature-card nt-fade-up">
+                    <div class="nt-feature-icon" style="background:rgba(20,184,166,0.12)"><i class="fas fa-bolt"
+                            style="color:var(--nt-teal)"></i></div>
+                    <h3 style="font-weight:700;margin-bottom:10px;font-size:1.05rem">Instant Response</h3>
+                    <p style="color:var(--nt-text2);font-size:0.9rem;line-height:1.7">Sub-10ms command latency across
+                        your entire home network. Lightning fast.</p>
+                </div>
+                <div class="nt-feature-card nt-fade-up">
+                    <div class="nt-feature-icon" style="background:rgba(129,140,248,0.12)"><i class="fas fa-microphone"
+                            style="color:var(--nt-violet)"></i></div>
+                    <h3 style="font-weight:700;margin-bottom:10px;font-size:1.05rem">Voice Native</h3>
+                    <p style="color:var(--nt-text2);font-size:0.9rem;line-height:1.7">Natural language commands work
+                        across every device. Just speak your mind.</p>
+                </div>
+                <div class="nt-feature-card nt-fade-up">
+                    <div class="nt-feature-icon" style="background:rgba(251,191,36,0.12)"><i class="fas fa-solar-panel"
+                            style="color:#FBBF24"></i></div>
+                    <h3 style="font-weight:700;margin-bottom:10px;font-size:1.05rem">Energy Smart</h3>
+                    <p style="color:var(--nt-text2);font-size:0.9rem;line-height:1.7">Save up to 40% on electricity
+                        bills with intelligent power management.</p>
+                </div>
+                <div class="nt-feature-card nt-fade-up">
+                    <div class="nt-feature-icon" style="background:rgba(239,68,68,0.12)"><i class="fas fa-headset"
+                            style="color:#EF4444"></i></div>
+                    <h3 style="font-weight:700;margin-bottom:10px;font-size:1.05rem">24/7 Support</h3>
+                    <p style="color:var(--nt-text2);font-size:0.9rem;line-height:1.7">AI-powered chat handles 95% of
+                        issues instantly. Human experts always on standby.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════ REVIEWS ════════════════ -->
+    <section class="nt-section" id="reviews">
+        <div class="nt-container">
+            <div style="text-align:center;margin-bottom:64px">
+                <h2 class="nt-section-title">Verified <span class="nt-highlight">Reviews</span></h2>
+            </div>
+            <div class="nt-grid-3 nt-stagger">
+                <div class="nt-review-card nt-fade-up">
+                    <div class="nt-review-stars">★★★★★</div>
+                    <p class="nt-review-text">"The Smart Mirror completely changed my morning routine. Weather, news,
+                        and calendar all at a glance. Total game changer!"</p>
+                    <div class="nt-review-author">
+                        <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&h=80&fit=crop&crop=face"
+                            class="nt-review-avatar" alt="Alex">
+                        <div>
+                            <div style="font-weight:600;font-size:0.9rem">Alex Chen</div>
+                            <div style="font-size:0.75rem;color:var(--nt-cyan)"><i class="fas fa-check-circle"></i>
+                                Verified Buyer</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="nt-review-card nt-fade-up">
+                    <div class="nt-review-stars">★★★★★</div>
+                    <p class="nt-review-text">"The automated blinds that open at sunrise make waking up the most
+                        pleasant experience. Highly recommend to everyone!"</p>
+                    <div class="nt-review-author">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face"
+                            class="nt-review-avatar" alt="Sarah">
+                        <div>
+                            <div style="font-weight:600;font-size:0.9rem">Sarah Johnson</div>
+                            <div style="font-size:0.75rem;color:var(--nt-cyan)"><i class="fas fa-check-circle"></i>
+                                Verified Buyer</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="nt-review-card nt-fade-up">
+                    <div class="nt-review-stars">★★★★★</div>
+                    <p class="nt-review-text">"Smart Kitchen lets me preheat my oven from the office. I get home to a
+                        ready-to-cook kitchen. This is the future!"</p>
+                    <div class="nt-review-author">
+                        <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=80&h=80&fit=crop&crop=face"
+                            class="nt-review-avatar" alt="Michael">
+                        <div>
+                            <div style="font-weight:600;font-size:0.9rem">Michael Ross</div>
+                            <div style="font-size:0.75rem;color:var(--nt-cyan)"><i class="fas fa-check-circle"></i>
+                                Verified Buyer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════ CONTACT ════════════════ -->
+    <section class="nt-section" id="contact" style="padding-top:0">
+        <div class="nt-container">
+            <div class="nt-glass-card" style="padding:56px">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start">
+                    <div>
+                        <h2 class="nt-section-title">Get In <span class="nt-highlight">Touch</span></h2>
+                        <p style="color:var(--nt-text2);line-height:1.8;margin:20px 0 32px;font-size:1rem">Have
+                            questions? Our smart living experts are ready to help you design your ideal connected home.
+                        </p>
+                        <div style="display:flex;flex-direction:column;gap:20px">
+                            <div style="display:flex;align-items:center;gap:16px">
+                                <div
+                                    style="width:44px;height:44px;background:rgba(34,211,238,0.08);border:1px solid var(--nt-border);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--nt-cyan);flex-shrink:0">
+                                    <i class="fas fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <div style="font-size:0.75rem;color:var(--nt-text3);margin-bottom:2px">ADDRESS</div>
+                                    <div style="font-size:0.9rem;color:var(--nt-text)">123 Innovation Blvd, Tech City
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:16px">
+                                <div
+                                    style="width:44px;height:44px;background:rgba(34,211,238,0.08);border:1px solid var(--nt-border);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--nt-cyan);flex-shrink:0">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <div style="font-size:0.75rem;color:var(--nt-text3);margin-bottom:2px">EMAIL</div>
+                                    <div style="font-size:0.9rem;color:var(--nt-text)">support@nanotechs.com</div>
+                                </div>
+                            </div>
+                            <div style="display:flex;align-items:center;gap:16px">
+                                <div
+                                    style="width:44px;height:44px;background:rgba(34,211,238,0.08);border:1px solid var(--nt-border);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--nt-cyan);flex-shrink:0">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div>
+                                    <div style="font-size:0.75rem;color:var(--nt-text3);margin-bottom:2px">PHONE</div>
+                                    <div style="font-size:0.9rem;color:var(--nt-text)">+1 (555) 123-4567</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <form id="contactForm" style="display:flex;flex-direction:column;gap:16px">
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+                            <input type="text" class="nt-input" placeholder="Your Name" required>
+                            <input type="email" class="nt-input" placeholder="Your Email" required>
+                        </div>
+                        <input type="text" class="nt-input" placeholder="Subject">
+                        <textarea class="nt-input" placeholder="Your Message" rows="4"></textarea>
+                        <button type="submit" class="nt-btn-primary" style="align-self:flex-start">
+                            <i class="fas fa-paper-plane"></i>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════ FOOTER ════════════════ -->
+    <footer class="nt-footer">
+        <div class="nt-container">
+            <div class="nt-footer-grid">
+                <div>
+                    <a href="index.html" class="nt-logo" style="margin-bottom:16px;display:inline-flex">
+                        <div class="nt-logo-icon"><i class="fas fa-atom"></i></div>
+                        Nanotechs
+                    </a>
+                    <p style="color:var(--nt-text2);font-size:0.875rem;line-height:1.8;margin-top:12px;max-width:280px">
+                        Powering smart homes with cutting-edge AI and IoT technology since 2021.</p>
+                    <div class="nt-social">
+                        <a href="#" title="Twitter"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <div class="nt-footer-title">Products</div>
+                    <a href="livingroom.html">Living Room</a>
+                    <a href="bedroom.html">Bedroom</a>
+                    <a href="kitchen.html">Kitchen</a>
+                    <a href="bathroom.html">Bathroom</a>
+                    <a href="garden.html">Garden</a>
+                </div>
+                <div>
+                    <div class="nt-footer-title">Company</div>
+                    <a href="#">About</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Careers</a>
+                    <a href="#contact">Contact</a>
+                    <a href="admin.html">Admin</a>
+                </div>
+                <div>
+                    <div class="nt-footer-title">Support</div>
+                    <a href="order_history.html">My Orders</a>
+                    <a href="cart.html">Cart</a>
+                    <a href="customer-care.html">Help Center</a>
+                    <a href="login.html">Login</a>
+                    <a href="signup.html">Sign Up</a>
+                </div>
+            </div>
+            <div
+                style="border-top:1px solid var(--nt-border);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+                <p style="color:var(--nt-text3);font-size:0.8rem">© 2026 Nanotechs. All rights reserved.</p>
+                <div style="display:flex;gap:24px">
+                    <a href="#"
+                        style="color:var(--nt-text3);text-decoration:none;font-size:0.8rem;transition:color 0.2s"
+                        onmouseover="this.style.color='var(--nt-cyan)'"
+                        onmouseout="this.style.color='var(--nt-text3)'">Privacy</a>
+                    <a href="#"
+                        style="color:var(--nt-text3);text-decoration:none;font-size:0.8rem;transition:color 0.2s"
+                        onmouseover="this.style.color='var(--nt-cyan)'"
+                        onmouseout="this.style.color='var(--nt-text3)'">Terms</a>
+                    <a href="#"
+                        style="color:var(--nt-text3);text-decoration:none;font-size:0.8rem;transition:color 0.2s"
+                        onmouseover="this.style.color='var(--nt-cyan)'"
+                        onmouseout="this.style.color='var(--nt-text3)'">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ════════════════ AI CHAT ORB ════════════════ -->
+    <div id="nt-chat-orb">
+        <div class="nt-chat-panel" id="chatPanel">
+            <div class="nt-chat-header">
+                <div class="nt-chat-avatar"><i class="fas fa-atom"></i></div>
+                <div>
+                    <div style="font-weight:600;font-size:0.9rem">Nano AI</div>
+                    <div style="font-size:0.75rem;color:var(--nt-cyan);display:flex;align-items:center;gap:6px">
+                        <span
+                            style="width:6px;height:6px;background:var(--nt-cyan);border-radius:50%;animation:orbPulse 2s infinite;display:inline-block"></span>Online
+                    </div>
+                </div>
+                <button onclick="toggleChat()"
+                    style="margin-left:auto;background:none;border:none;color:var(--nt-text2);cursor:pointer;font-size:1rem"><i
+                        class="fas fa-times"></i></button>
+            </div>
+            <div class="nt-chat-messages" id="chatMessages">
+                <div class="nt-msg nt-msg-ai">👋 Hi! I'm Nano AI. Ask me anything about our smart home devices!</div>
+            </div>
+            <div class="nt-chat-footer">
+                <!-- Voice -->
+                <button class="nt-voice-btn" id="voiceBtn" title="Voice input" onclick="toggleVoice(this)">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <input class="nt-chat-input" id="chatInput" placeholder="Ask Nano AI..."
+                    onkeypress="if(event.key==='Enter')sendChat()">
+                <button onclick="sendChat()" class="nt-btn-icon"
+                    style="background:var(--nt-grad-btn);border-color:transparent;color:white"><i
+                        class="fas fa-paper-plane" style="font-size:0.8rem"></i></button>
+            </div>
+        </div>
+        <button class="nt-orb-btn" onclick="toggleChat()" title="Chat with Nano AI">
+            <i class="fas fa-atom" id="orbIcon"></i>
+        </button>
+    </div>
+
+    <!-- TOAST -->
+    <div class="nt-toast" id="nt-toast"><span class="nt-toast-icon"><i class="fas fa-check-circle"></i></span><span
+            id="nt-toast-msg"></span></div>
+
+    <!-- ════════════════ SCRIPTS ════════════════ -->
+    <script src="jss/user-manager.js"></script>
+    <script src="jss/room-pages.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        // ── THEME TOGGLE ──
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+
+        function applyTheme(t) {
+            html.setAttribute('data-theme', t);
+            localStorage.setItem('nt-theme', t);
+        }
+
+        (function () {
+            const saved = localStorage.getItem('nt-theme') || 'dark';
+            applyTheme(saved);
+        })();
+
+        themeToggle.addEventListener('click', () => {
+            applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        });
+
+        // ── CART BADGE ──
+        function updateCartBadge() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const b = document.getElementById('cartBadge');
+            if (b) b.textContent = cart.reduce((s, i) => s + (i.quantity || 1), 0);
+        }
+        updateCartBadge();
+
+        // ── ADD TO CART ──
+        window.addToCart = function (id, name, price, image) {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const ex = cart.find(i => i.id === id);
+            if (ex) ex.quantity = (ex.quantity || 1) + 1;
+            else cart.push({ id, name, price, image, quantity: 1 });
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartBadge();
+            showToast('✓ ' + name + ' added to cart');
+        };
+
+        // ── TOAST ──
+        function showToast(msg) {
+            const t = document.getElementById('nt-toast');
+            document.getElementById('nt-toast-msg').textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2800);
+        }
+
+        // ── COUNT-UP ──
+        function countUp(el, target) {
+            let cur = 0;
+            const step = target / 60;
+            const timer = setInterval(() => {
+                cur = Math.min(cur + step, target);
+                el.textContent = Math.floor(cur).toLocaleString();
+                if (cur >= target) clearInterval(timer);
+            }, 24);
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    const t = parseInt(e.target.dataset.target);
+                    countUp(e.target, t);
+                    observer.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('[data-target]').forEach(el => observer.observe(el));
+
+        // ── FEATURED PRODUCTS SLIDER ──
+        document.addEventListener('DOMContentLoaded', () => {
+            const wrapper = document.getElementById('featured-grid');
+            if (wrapper && typeof productDatabase !== 'undefined') {
+                let all = [];
+                Object.values(productDatabase).forEach(r => { all = all.concat(r); });
+                // Sort by highest rating first, then by most reviews
+                all.sort((a, b) => b.rating !== a.rating ? b.rating - a.rating : b.reviews - a.reviews);
+                // The user requested Top 5 designed/rated gear items
+                const top = all.slice(0, 5);
+
+                wrapper.innerHTML = '';
+                top.forEach((p, i) => {
+                    const slide = document.createElement('div');
+                    slide.className = 'swiper-slide';
+
+                    const card = document.createElement('div');
+                    card.className = 'nt-product-card';
+                    card.innerHTML = `
+          <div class="nt-product-badge"><i class="fas fa-crown"></i> Top 5</div>
+          <div class="nt-product-card-img">
+            <img src="${p.image}" alt="${p.name}" loading="lazy">
+          </div>
+          <div class="nt-product-card-body">
+            <div class="nt-product-card-title">${p.name}</div>
+            <div style="color:var(--nt-text2);font-size:0.8rem;margin-bottom:8px;line-height:1.5">${p.description.substring(0, 55)}…</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+              <div class="nt-product-card-price">₹${p.price.toLocaleString()}</div>
+              <div style="font-size:0.78rem;color:#FBBF24"><i class="fas fa-star"></i> ${p.rating} <span style="color:var(--nt-text3)">(${p.reviews})</span></div>
+            </div>
+            <button class="nt-cart-add-btn" onclick="addToCart('${p.id}','${p.name.replace(/'/g, "\\'")}',${p.price},'${p.image}')">
+              <i class="fas fa-plus" style="margin-right:6px"></i>Add to Cart
+            </button>
+          </div>`;
+                    slide.appendChild(card);
+                    wrapper.appendChild(slide);
+                });
+
+                // Initialize Swiper with Coverflow 3D effect
+                if (typeof Swiper !== 'undefined') {
+                    const swiper1 = new Swiper('.nt-top-slider', {
+                        effect: 'coverflow',
+                        grabCursor: true,
+                        centeredSlides: true,
+                        slidesPerView: 'auto',
+                        coverflowEffect: {
+                            rotate: 30, // slide rotate angle
+                            stretch: 0, // space between slides
+                            depth: 250, // perspective depth
+                            modifier: 1, // multiplier
+                            slideShadows: false, // turn off swiper dark shadow since we have glass shadows
+                        },
+                        autoplay: {
+                            delay: 3500,
+                            disableOnInteraction: false,
+                        },
+                        pagination: {
+                            el: '.swiper-pagination',
+                            clickable: true,
+                        },
+                        loop: true
+                    });
+                }
+            }
+
+            // ── TOP SELLING PRODUCTS SLIDER ──
+            const sellingWrapper = document.getElementById('selling-grid');
+            if (sellingWrapper && typeof productDatabase !== 'undefined') {
+                let allItems = [];
+                Object.values(productDatabase).forEach(r => { allItems = allItems.concat(r); });
+
+                // For "Top Selling", we will sort differently than top rated.
+                // Best to sort by total reviews to simulate sales volume.
+                allItems.sort((a, b) => b.reviews - a.reviews);
+                const topSelling = allItems.slice(0, 5); // 5 top selling products
+
+                sellingWrapper.innerHTML = '';
+                topSelling.forEach((p, i) => {
+                    const slide = document.createElement('div');
+                    slide.className = 'swiper-slide';
+
+                    const card = document.createElement('div');
+                    card.className = 'nt-product-card';
+                    card.innerHTML = `
+          <div class="nt-product-badge" style="background:rgba(167, 139, 250, 0.85);"><i class="fas fa-fire"></i> Best Seller</div>
+          <div class="nt-product-card-img" style="background: linear-gradient(135deg, rgba(167, 139, 250, 0.1), rgba(236, 72, 153, 0.05));">
+            <img src="${p.image}" alt="${p.name}" loading="lazy">
+          </div>
+          <div class="nt-product-card-body">
+            <div class="nt-product-card-title">${p.name}</div>
+            <div style="color:var(--nt-text2);font-size:0.8rem;margin-bottom:8px;line-height:1.5">${p.description.substring(0, 55)}…</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+              <div class="nt-product-card-price" style="background: linear-gradient(135deg, #A78BFA, #F472B6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">₹${p.price.toLocaleString()}</div>
+              <div style="font-size:0.78rem;color:#FBBF24"><i class="fas fa-star"></i> ${p.rating} <span style="color:var(--nt-text3)">(${p.reviews})</span></div>
+            </div>
+            <button class="nt-cart-add-btn" style="background: linear-gradient(135deg, #7C3AED, #A78BFA);" onclick="addToCart('${p.id}','${p.name.replace(/'/g, "\\'")}',${p.price},'${p.image}')">
+              <i class="fas fa-cart-shopping" style="margin-right:6px"></i>Add to Cart
+            </button>
+          </div>`;
+                    slide.appendChild(card);
+                    sellingWrapper.appendChild(slide);
+                });
+
+                // Initialize continuous loop swiper
+                if (typeof Swiper !== 'undefined') {
+                    const swiper2 = new Swiper('.nt-loop-slider', {
+                        slidesPerView: 'auto',
+                        spaceBetween: 24,
+                        centeredSlides: true,
+                        loop: true,
+                        speed: 3000,
+                        autoplay: {
+                            delay: 0,
+                            disableOnInteraction: false,
+                        },
+                        grabCursor: true
+                    });
+                }
+            }
+
+            updateCartBadge();
+        });
+
+        // ── RIPPLE on btn-primary ──
+        document.querySelectorAll('.nt-btn-primary').forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                const r = document.createElement('span');
+                r.className = 'ripple';
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                r.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - rect.left - size / 2}px;top:${e.clientY - rect.top - size / 2}px`;
+                this.appendChild(r);
+                setTimeout(() => r.remove(), 700);
+            });
+        });
+
+        // ── CHAT ──
+        let chatOpen = false;
+        function toggleChat() {
+            chatOpen = !chatOpen;
+            const panel = document.getElementById('chatPanel');
+            const icon = document.getElementById('orbIcon');
+            panel.classList.toggle('open', chatOpen);
+            icon.className = chatOpen ? 'fas fa-times' : 'fas fa-atom';
+        }
+
+        const aiReplies = [
+            "Great question! Our smart home devices are easy to install and connect via the Nanotechs app.",
+            "You can control everything using voice, app, or our AI assistant — 24/7.",
+            "Our devices use 256-bit encryption, the same standard used by banks.",
+            "We offer free shipping on orders above ₹2,000 and a 30-day return policy.",
+            "Our AI learns your preferences over 2 weeks to fully automate your home!",
+            "All devices work offline too — no internet required for basic functions."
+        ];
+        let aiIdx = 0;
+
+        function sendChat() {
+            const input = document.getElementById('chatInput');
+            const msgs = document.getElementById('chatMessages');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const uMsg = document.createElement('div');
+            uMsg.className = 'nt-msg nt-msg-user';
+            uMsg.textContent = text;
+            msgs.appendChild(uMsg);
+
+            input.value = '';
+            msgs.scrollTop = msgs.scrollHeight;
+
+            setTimeout(() => {
+                const aMsg = document.createElement('div');
+                aMsg.className = 'nt-msg nt-msg-ai';
+                aMsg.textContent = aiReplies[aiIdx % aiReplies.length];
+                aiIdx++;
+                msgs.appendChild(aMsg);
+                msgs.scrollTop = msgs.scrollHeight;
+            }, 800);
+        }
+
+        // ── VOICE ──
+        let voiceActive = false;
+        function toggleVoice(btn) {
+            voiceActive = !voiceActive;
+            btn.classList.toggle('listening', voiceActive);
+            btn.innerHTML = voiceActive
+                ? '<div class="nt-waveform">' + Array(6).fill('<div class="nt-wave-bar"></div>').join('') + '</div>'
+                : '<i class="fas fa-microphone"></i>';
+
+            if (voiceActive && 'webkitSpeechRecognition' in window) {
+                const rec = new webkitSpeechRecognition();
+                rec.lang = 'en-US';
+                rec.onresult = e => {
+                    document.getElementById('chatInput').value = e.results[0][0].transcript;
+                    toggleVoice(btn);
+                    sendChat();
+                };
+                rec.onerror = () => toggleVoice(btn);
+                rec.onend = () => { if (voiceActive) toggleVoice(btn); };
+                rec.start();
+            }
+        }
+
+        // ── CONTACT FORM ──
+        document.getElementById('contactForm').addEventListener('submit', e => {
+            e.preventDefault();
+            showToast('Message sent! We\'ll get back to you shortly. 🚀');
+            e.target.reset();
+        });
+
+        // ── GSAP HERO ──
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.from('.nt-hero-left', { y: 60, opacity: 0, duration: 1.2, ease: 'power3.out' });
+        gsap.from('.nt-ai-sphere-wrap', { scale: 0.7, opacity: 0, duration: 1.4, delay: 0.3, ease: 'back.out(1.7)' });
+        gsap.from('.nt-hero-badge', { y: 20, opacity: 0, duration: 0.8, stagger: 0.15, delay: 0.8, ease: 'power2.out' });
+
+        gsap.utils.toArray('.nt-glass-card, .nt-feature-card, .nt-review-card, .nt-platform').forEach(el => {
+            gsap.from(el, {
+                scrollTrigger: { trigger: el, start: 'top 88%' },
+                y: 50, opacity: 0, duration: 0.8, ease: 'power2.out'
+            });
+        });
+
+        // ── NAVBAR SCROLL ──
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('nt-nav');
+            if (window.scrollY > 20) {
+                nav.style.background = 'var(--nt-bg2)';
+            } else {
+                nav.style.background = 'var(--nt-glass-mid)';
+            }
+        });
+    </script>
+</body>
+
+</html>

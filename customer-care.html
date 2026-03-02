@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Care - Future Living</title>
+
+    <!-- FONTS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+
+
+    <!-- STYLES -->
+    <link rel="stylesheet" href="css/future-theme.css">
+
+    <!-- 3D LIBRARIES -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="js/theme-manager.js"></script>
+    <script src="js/intro-animation.js"></script>
+
+    <style>
+        .care-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .care-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .care-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .info-card {
+            background: var(--fp-bg-panel);
+            backdrop-filter: var(--fp-glass-blur);
+            border: var(--fp-border-light);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .info-card h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--fp-neon-cyan);
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: white;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus,
+        .contact-form select:focus {
+            outline: none;
+            border-color: var(--fp-neon-cyan);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+        }
+
+        .warranty-list {
+            list-style: none;
+            padding: 0;
+            color: var(--fp-text-muted);
+            line-height: 1.6;
+        }
+
+        .warranty-list li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .warranty-list li::before {
+            content: '•';
+            color: var(--fp-neon-cyan);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+    </style>
+    <link rel='stylesheet' href='css/ai-chat.css'>
+    <link rel="stylesheet" href="css/chatbot.css">
+</head>
+
+<body>
+    <!-- 3D BACKGROUND CANVAS -->
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="fp-container">
+        <!-- Navigation -->
+        <nav
+            style="padding: 20px 0; display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+            <div class="logo">
+                <i class="fas fa-microchip"
+                    style="color: var(--fp-neon-cyan); font-size: 1.5rem; margin-right: 10px;"></i>
+                <a href="index.html"
+                    style="font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.2rem; color: white; text-decoration: none;">NSP
+                    GADGETS</a>
+            </div>
+
+            <div class="nav-links" style="display: flex; gap: 30px; font-weight: bold;">
+                <a href="index.html" style="color: white; text-decoration: none;">HOME</a>
+                <div class="dropdown" style="position: relative; display: inline-block;">
+                    <a href="#" style="color: var(--fp-neon-cyan); cursor: pointer; text-decoration: none;">ROOMS <i
+                            class="fas fa-chevron-down" style="font-size: 0.8rem;"></i></a>
+                    <div class="dropdown-content"
+                        style="display: none; position: absolute; background: rgba(10, 15, 30, 0.95); min-width: 160px; box-shadow: 0 8px 16px rgba(0,0,0,0.2); z-index: 100; border: 1px solid rgba(0,245,255,0.2); border-radius: 10px; padding: 10px 0; top: 100%;">
+                        <a href="livingroom.html"
+                            style="color: white; padding: 10px 20px; text-decoration: none; display: block;">Living
+                            Room</a>
+                        <a href="bedroom.html"
+                            style="color: white; padding: 10px 20px; text-decoration: none; display: block;">Bedroom</a>
+                        <a href="kitchen.html"
+                            style="color: white; padding: 10px 20px; text-decoration: none; display: block;">Kitchen</a>
+                        <a href="bathroom.html"
+                            style="color: white; padding: 10px 20px; text-decoration: none; display: block;">Bathroom</a>
+                        <a href="garage.html"
+                            style="color: white; padding: 10px 20px; text-decoration: none; display: block;">Garage</a>
+                        <a href="hall.html"
+                            style="color: white; padding: 10px 20px; text-decoration: none; display: block;">Hall</a>
+                        <a href="entertainmentroom.html"
+                            style="color: white; padding: 10px 20px; text-decoration: none; display: block;">Entertainment</a>
+                        <a href="swimmingpool.html"
+                            style="color: white; padding: 10px 20px; text-decoration: none; display: block;">Pool</a>
+                        <a href="garden.html"
+                            style="color: white; padding: 10px 20px; text-decoration: none; display: block;">Garden</a>
+                    </div>
+                </div>
+                <a href="order_history.html" style="color: white; text-decoration: none;">ORDERS</a>
+                <a href="cart.html" style="color: white; text-decoration: none;"><i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge">0</span></a>
+            </div>
+
+            <div class="auth-buttons">
+                <a href="login.html" class="btn-3d-secondary" style="padding: 8px 20px; font-size: 0.9rem;">LOGIN</a>
+            </div>
+        </nav>
+
+        <h1 class="hero-title-3d" style="font-size: 2.5rem; margin-bottom: 20px;">CUSTOMER CARE</h1>
+
+        <div class="care-container">
+            <div class="care-grid">
+                <!-- Info Section -->
+                <div>
+                    <div class="info-card">
+                        <h2>Warranty Policy</h2>
+                        <ul class="warranty-list">
+                            <li>12-month standard warranty on all devices.</li>
+                            <li>Covers manufacturing defects and malfunctions.</li>
+                            <li>Does not cover physical damage or water damage.</li>
+                            <li>Keep your order ID handy for claims.</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h2>Next Steps</h2>
+                        <p style="color: var(--fp-text-muted);">
+                            After submitting a report, our team will review it within 24 hours. You will receive an
+                            email confirmation with a ticket ID.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Form Section -->
+                <div>
+                    <div class="info-card">
+                        <h2>Report Issue</h2>
+                        <form id="damageForm" class="contact-form">
+                            <input type="text" placeholder="Order ID" required>
+                            <input type="text" placeholder="Full Name" required>
+                            <input type="email" placeholder="Email Address" required>
+                            <select>
+                                <option value="damaged">Damaged Item</option>
+                                <option value="missing">Missing Item</option>
+                                <option value="support">Technical Support</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <textarea rows="5" placeholder="Describe the issue..."></textarea>
+                            <button type="submit" class="btn-3d" style="width: 100%;">SUBMIT REPORT</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/3d-background.js"></script>
+    <script src="jss/user-manager.js"></script>
+    <script>
+        // Dropdown Logic
+        document.querySelectorAll('.dropdown').forEach(d => {
+            const content = d.querySelector('.dropdown-content');
+            const link = d.querySelector('a');
+
+            d.addEventListener('mouseenter', () => {
+                if (content) content.style.display = 'block';
+            });
+            d.addEventListener('mouseleave', () => {
+                if (content) content.style.display = 'none';
+            });
+
+            if (link) {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    if (content) content.style.display = (content.style.display === 'block') ? 'none' : 'block';
+                });
+            }
+        });
+
+        // Update cart badge from local storage
+        document.addEventListener('DOMContentLoaded', () => {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const badge = document.querySelector('.cart-badge');
+            if (badge) badge.textContent = cart.length;
+        });
+
+        document.getElementById('damageForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Report submitted successfully! Ticket #REF-' + Math.floor(Math.random() * 1000));
+            e.target.reset();
+        });
+    </script>
+    <script src='js/ai-chat.js'></script>
+    <script src="jss/chatbot.js"></script>
+</body>
+
+</html>
